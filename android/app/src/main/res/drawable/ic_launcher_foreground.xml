@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Graduation Cap (Top Center within safe zone) -->
+    <path
+        android:fillColor="#E0E7FF"
+        android:pathData="M54,23 L74,31.5 L54,40 L34,31.5 Z" />
+    <path
+        android:fillColor="#A5B4FC"
+        android:pathData="M42,35.5 L54,40.5 L66,35.5 L66,42.5 C66,44.5 60.5,46.5 54,46.5 C47.5,46.5 42,44.5 42,42.5 Z" />
+    <!-- Tassel -->
+    <path
+        android:strokeColor="#312E81"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:pathData="M54,31.5 L69,37 L69,43" />
+    <path
+        android:fillColor="#A855F7"
+        android:pathData="M67.2,43 L70.8,43 L71.5,48.5 L66.5,48.5 Z" />
+
+    <!-- Scanner Corner Brackets -->
+    <!-- Top Left -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,49 L30,43.5 C30,42.2 31,41.2 32.3,41.2 L37.5,41.2" />
+    <!-- Top Right -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M70.5,41.2 L75.7,41.2 C77,41.2 78,42.2 78,43.5 L78,49" />
+    <!-- Bottom Left -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,68 L30,73.5 C30,74.8 31,75.8 32.3,75.8 L37.5,75.8" />
+
+    <!-- Stylized QR / Matrix Code Pattern -->
+    <!-- Top-Left Finder -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,46 h10 v10 h-10 z M38.2,48.2 v5.6 h5.6 v-5.6 z M39.8,49.8 h2.4 v2.4 h-2.4 z" />
+    <!-- Top-Right Finder -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M62,46 h10 v10 h-10 z M64.2,48.2 v5.6 h5.6 v-5.6 z M65.8,49.8 h2.4 v2.4 h-2.4 z" />
+    <!-- Bottom-Left Finder -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,62 h10 v10 h-10 z M38.2,64.2 v5.6 h5.6 v-5.6 z M39.8,65.8 h2.4 v2.4 h-2.4 z" />
+    <!-- Data Modules -->
+    <path
+        android:fillColor="#E0E7FF"
+        android:pathData="M49,47 h3 v3 h-3 z M54,47 h4 v3 h-4 z M50,52 h5 v3 h-5 z M48,58 h4 v3 h-4 z M55,58 h4 v3 h-4 z M49,64 h3 v4 h-3 z M36,58 h3 v2.5 h-3 z M42,58 h3 v2.5 h-3 z" />
+
+    <!-- Glowing Laser Scan Line -->
+    <path android:pathData="M27,57.2 L81,57.2 L81,60.8 L27,60.8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="81"
+                android:endY="59"
+                android:startX="27"
+                android:startY="59"
+                android:type="linear">
+                <item android:color="#007C3AED" android:offset="0.0" />
+                <item android:color="#CC8B5CF6" android:offset="0.25" />
+                <item android:color="#FF38BDF8" android:offset="0.5" />
+                <item android:color="#CC8B5CF6" android:offset="0.75" />
+                <item android:color="#007C3AED" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.0"
+        android:pathData="M31,59 L77,59" />
+
+    <!-- Tilted Student ID Card (Bottom Right) -->
+    <group
+        android:pivotX="66"
+        android:pivotY="72"
+        android:rotation="-9">
+        <!-- Card Shadow -->
+        <path
+            android:fillAlpha="0.35"
+            android:fillColor="#020617"
+            android:pathData="M50,60.5 L83,60.5 C84.7,60.5 86,61.8 86,63.5 L86,82.5 C86,84.2 84.7,85.5 83,85.5 L50,85.5 C48.3,85.5 47,84.2 47,82.5 L47,63.5 C47,61.8 48.3,60.5 50,60.5 Z" />
+        <!-- Card Body -->
+        <path
+            android:fillColor="#EEF2FF"
+            android:pathData="M49,59 L82,59 C83.7,59 85,60.3 85,62 L85,81 C85,82.7 83.7,84 82,84 L49,84 C47.3,84 46,82.7 46,81 L46,62 C46,60.3 47.3,59 49,59 Z" />
+        <!-- Card Header Strip -->
+        <path
+            android:fillColor="#6366F1"
+            android:pathData="M49,59 L82,59 C83.7,59 85,60.3 85,62 L85,63.5 L46,63.5 L46,62 C46,60.3 47.3,59 49,59 Z" />
+        <!-- Photo Box -->
+        <path
+            android:fillColor="#C7D2FE"
+            android:pathData="M49.5,65.5 h9 v10.5 h-9 z" />
+        <!-- Student Head & Shoulders -->
+        <path
+            android:fillColor="#1E293B"
+            android:pathData="M54,67.2 a2.2,2.2 0 1,1 0,4.4 a2.2,2.2 0 1,1 0,-4.4 z M50.5,76 C50.5,73.8 52,72.4 54,72.4 C56,72.4 57.5,73.8 57.5,76 Z" />
+        <!-- Card Detail Lines -->
+        <path
+            android:fillColor="#64748B"
+            android:pathData="M61,66.5 h16 v1.8 h-16 z M61,70.2 h12 v1.6 h-12 z M61,73.6 h14 v1.6 h-14 z" />
+        <!-- Card Bottom Barcode Stripes -->
+        <path
+            android:fillColor="#0F172A"
+            android:pathData="M49.5,78 h1.4 v4 h-1.4 z M52,78 h0.9 v4 h-0.9 z M54,78 h1.8 v4 h-1.8 z M57,78 h0.9 v4 h-0.9 z M59,78 h1.5 v4 h-1.5 z M61.8,78 h1 v4 h-1 z M64,78 h1.6 v4 h-1.6 z M67,78 h1 v4 h-1 z M69,78 h1.4 v4 h-1.4 z M71.5,78 h0.9 v4 h-0.9 z" />
+    </group>
+
+    <!-- Green Verification Checkmark Badge -->
+    <path
+        android:fillColor="#22C55E"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M81,68.5 a6.5,6.5 0 1,1 0,13 a6.5,6.5 0 1,1 0,-13 z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M77.8,75 L80.1,77.3 L84.5,72.6" />
+</vector>

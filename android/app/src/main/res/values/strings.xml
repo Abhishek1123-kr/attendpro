@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AttendPro</string>
+    <string name="app_tagline">Scan • Verify • Track</string>
+    <string name="app_subtitle">Smart Attendance for a Smarter Campus</string>
+</resources>

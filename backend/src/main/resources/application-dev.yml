@@ -1,0 +1,9 @@
+attendpro:
+  demo:
+    enabled: true
+spring:
+  jpa:
+    show-sql: false
+logging:
+  level:
+    com.attendpro: INFO

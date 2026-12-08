@@ -1,0 +1,33 @@
+# Secrets and environment files (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+*.env.local
+*service-account*.json
+google-services.json
+*.jks
+*.keystore
+
+# Gradle & Build outputs
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
+build/
+**/build/
+out/
+target/
+*.apk
+*.aab
+*.ap_
+
+# IDE files
+.idea/
+*.iml
+local.properties
+
+# Logs & OS files
+*.log
+logs/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,108 @@
+================================================================================
+ATTENDPRO - PROJECT STATUS AND OWNER TASKS
+================================================================================
+Last Updated: 2026-12-08
+
+--------------------------------------------------------------------------------
+A. WORK COMPLETED BY THE AI AGENT
+--------------------------------------------------------------------------------
+[Phase 1 - Workspace Inspection & Architecture Setup]
+- Inspected environment: Android Studio AI-262.10968.63, JBR JDK 25.0.4.1,
+  Gradle 9.6.0-bin, AGP 9.5.3, Android SDK 37, MySQL 8.0.46 (running).
+- Created .gitignore, .env.example, and project directory structure:
+  android/, backend/, docs/, scripts/.
+
+[Phase 2 - MySQL 8 Database & Flyway Migrations]
+- Created V1__init_schema.sql (20 normalized InnoDB tables with foreign keys,
+  unique constraints, check constraints, and indexes).
+- Created docs/DATABASE_SCHEMA.md with full Mermaid ER diagram & table docs,
+  plus backend/migrations/README.md.
+
+[Phase 3 - Spring Boot Backend (Java 21 / Spring Boot 3.5.7)]
+- Built complete layered REST backend under /api/v1/:
+  - Spring Security stateless JWT authentication + rotating refresh tokens +
+    BCrypt hashing + IP login rate limiter + URL & @PreAuthorize RBAC.
+  - Student registry with CSV bulk import, lost/damaged ID card replacement &
+    card history, configurable opaque barcode regex validation.
+  - Lecture session lifecycle (SCHEDULED -> OPEN -> CLOSED -> LOCKED).
+  - Authoritative barcode scanning endpoint with idempotency keys, class/active
+    checks, duplicate rejection, and offline batch sync (/sync-batch).
+  - Separate Event Attendance & Faculty Approval workflow requiring mandatory
+    reason and blocking self-approval.
+  - Automated daily 11:30 PM IST (Asia/Kolkata) idempotent attendance locking
+    scheduler + Admin session reopening with mandatory audit reason.
+  - Immutable audit logs, analytics dashboard, notifications, OpenAPI/Swagger,
+    and dev-only DemoDataSeeder.
+- Verified backend integration tests (6 tests in AttendProBackendIntegrationTest)
+  running against H2 MySQL-mode + Flyway.
+
+[Phase 4-9 - Android Application (Kotlin, Jetpack Compose, Material 3)]
+- Designed custom adaptive launcher icon, foreground/background/monochrome
+  vectors, splash screen icon, and in-app logo inspired by AttendPro's dark
+  navy / indigo / purple emblem (student ID card + QR scanner frame + cap +
+  green verification check).
+- Built Clean Architecture + MVVM foundation:
+  - EncryptedSharedPreferences + DataStore preferences, Retrofit + OkHttp with
+    automatic JWT refresh & session-expiration handling.
+  - Room database (AttendProDatabase / PendingScanDao) for PENDING_SYNC offline
+    scan queue and reconciliation.
+  - Complete Light & Dark Material 3 theme and edge-to-edge UI.
+- Implemented all 24 screens wired end-to-end with zero stub buttons:
+  1. SplashScreen             13. LectureManagementScreen (incl. Admin Reopen)
+  2. OnboardingScreen         14. AttendanceListScreen (tabs & corrections)
+  3. LoginScreen              15. EventManagementScreen
+  4. AdminDashboardScreen     16. EventParticipantListScreen (incl. CSV)
+  5. FacultyDashboardScreen   17. FacultyApprovalScreen (mandatory reason)
+  6. CrDashboardScreen        18. AttendanceHistoryScreen
+  7. StudentDashboardScreen   19. AttendanceAnalyticsScreen & Policy Config
+  8. StudentManagementScreen  20. ReportsAndExportScreen (Copy/Share/CSV/PDF)
+  9. BarcodeScannerScreen     21. NotificationsScreen
+ 10. ScanSuccessScreen        22. ProfileScreen
+ 11. InvalidBarcodeScreen     23. SettingsScreen (Theme, URL, Offline Queue)
+ 12. DuplicateScanScreen      24. HelpAndAboutScreen
+
+[Phase 10 - Testing & Documentation]
+- Added Android unit tests (AttendProUnitTests.kt: role routing, MockWebServer
+  JWT login & 401 handling, Room offline queue fallback & batch sync) and
+  instrumented/Compose UI & Room tests (AttendProUiTest.kt).
+- Built Android debug APK (`assembleDebug`) and compiled `androidTest` sources.
+- Created docs/API_DOCUMENTATION.md, docs/ARCHITECTURE.md, docs/SETUP_GUIDE.md,
+  scripts/setup-mysql.sql, scripts/run-backend-dev.ps1, and README.md.
+
+--------------------------------------------------------------------------------
+B. TASKS REQUIRED FROM PROJECT OWNER
+--------------------------------------------------------------------------------
+1. Institutional & Policy Details:
+   - Confirm official college/institution name.
+   - Confirm institutional timezone (default configured: Asia/Kolkata).
+   - Confirm attendance lock time (default configured: 23:30 / 11:30 PM).
+   - Confirm minimum attendance threshold percentage (default: 75%).
+   - Provide authorized college logo asset (if replacing/supplementing app emblem).
+   - Confirm whether event attendance can ever auto-count as classroom presence
+     (default: false, kept strictly separate per policy).
+
+2. Barcode & Student Data:
+   - Confirm physical ID card barcode format/symbology (QR, Code128, Code39, etc.)
+     and update ATTENDPRO_BARCODE_REGEX / institution settings if needed.
+   - Prepare synthetic or authorized student CSV dataset for testing/import
+     (do not commit real personal student data to GitHub).
+
+3. MySQL 8 Database Setup:
+   - Replace <REPLACE_WITH_STRONG_PASSWORD> in scripts/setup-mysql.sql and run it
+     against your local MySQL 8 instance (`mysql -u root -p < scripts/setup-mysql.sql`).
+   - Copy .env.example to .env and set DB_USERNAME, DB_PASSWORD, JWT_SECRET,
+     and ATTENDPRO_DEMO_DEFAULT_PASSWORD.
+
+4. Security & Secrets:
+   - Generate a cryptographically random 256-bit+ JWT_SECRET in .env.
+   - Set ATTENDPRO_DEMO_ENABLED=false before any production deployment.
+   - Configure HTTPS/TLS reverse proxy (Nginx/Caddy/Cloud LB) in production.
+
+5. Optional Integrations & Release:
+   - Hosting/VPS or cloud deployment setup for Spring Boot backend & MySQL 8.
+   - Optional Firebase Cloud Messaging (FCM) service account JSON for push alerts.
+   - Optional Cloudinary/S3 object storage credentials for student ID photos.
+   - Official college ERP/attendance portal API authorization (only if/when the
+     college grants institutional API integration permission; until then, CRs use
+     one-tap roll-number copy/ShareSheet/CSV/PDF export).
+   - GitHub repository creation, release keystore signing, and Play Store listing.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AttendPro" parent="android:Theme.Material.NoActionBar" />
+
+    <style name="Theme.AttendPro.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#080D24</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_attendpro_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.AttendPro</item>
+    </style>
+</resources>
